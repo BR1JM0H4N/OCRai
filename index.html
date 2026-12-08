@@ -590,7 +590,7 @@ function resetAll() {
 
 /* ================= input ================= */
 const drop = $('#drop'), fileIn = $('#file');
-async function onFile(f) { run(f.name, new Uint8Array(await f.arrayBuffer()), S.profile); }
+window.onFile = async function (f) { run(f.name, new Uint8Array(await f.arrayBuffer()), S.profile); }
 drop.addEventListener('click', () => fileIn.click());
 drop.addEventListener('keydown', e => { if (e.target === drop && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fileIn.click(); } });
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
